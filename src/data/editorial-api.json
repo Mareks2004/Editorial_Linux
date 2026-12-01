@@ -1,0 +1,410 @@
+{
+  "autores": [
+    { "id": "aut-ines", "slug": "ines-valdivia", "nombre": "Inés Valdivia", "rol": "Editora de distribuciones", "bio": "Administra sistemas Linux desde hace doce años y documenta instalaciones reproducibles para equipos personales y servidores.", "avatar": "https://i.pravatar.cc/160?img=47", "especialidad": "Arch Linux, rolling release y gestión de paquetes", "iconKey": "archlinux" },
+    { "id": "aut-mateo", "slug": "mateo-klein", "nombre": "Mateo Klein", "rol": "Ingeniero de escritorios Linux", "bio": "Mantiene configuraciones de Wayland y prueba flujos de trabajo de escritorio en hardware de distintas generaciones.", "avatar": "https://i.pravatar.cc/160?img=12", "especialidad": "KDE Plasma, GNOME, Hyprland y Wayland", "iconKey": "wayland" },
+    { "id": "aut-lucia", "slug": "lucia-benitez", "nombre": "Lucía Benítez", "rol": "Sysadmin y autora técnica", "bio": "Automatiza estaciones de trabajo y servidores, con especial interés en shells portables, documentación y seguridad operativa.", "avatar": "https://i.pravatar.cc/160?img=44", "especialidad": "Bash, Zsh, Fish y automatización", "iconKey": "bash" },
+    { "id": "aut-diego", "slug": "diego-ortega", "nombre": "Diego Ortega", "rol": "Analista de rendimiento", "bio": "Investiga rendimiento de juegos y aplicaciones en Linux sin perder de vista la estabilidad, la energía y la trazabilidad.", "avatar": "https://i.pravatar.cc/160?img=60", "especialidad": "Kernel, Proton, gráficos y medición", "iconKey": "linux" },
+    { "id": "aut-samira", "slug": "samira-cho", "nombre": "Samira Cho", "rol": "Mantenedora de dotfiles", "bio": "Diseña entornos reproducibles y accesibles, comparte configuraciones pequeñas y evita convertir la personalización en una colección imposible de mantener.", "avatar": "https://i.pravatar.cc/160?img=32", "especialidad": "Dotfiles, herramientas CLI y ricing", "iconKey": "neovim" }
+  ],
+  "categorias": [
+    { "id": "cat-distros", "slug": "distribuciones", "nombre": "Distribuciones", "descripcion": "Instalación, actualización y elección de distribuciones Linux.", "color": "#e4e4e7", "iconKey": "linux" },
+    { "id": "cat-desktop", "slug": "entornos-y-wms", "nombre": "Entornos y WMs", "descripcion": "Escritorios, compositores, sesiones gráficas y Wayland.", "color": "#d4d4d8", "iconKey": "wayland" },
+    { "id": "cat-shell", "slug": "shells-y-terminal", "nombre": "Shells y Terminal", "descripcion": "Shells, emuladores de terminal y flujos de trabajo.", "color": "#a1a1aa", "iconKey": "bash" },
+    { "id": "cat-kernel", "slug": "kernel-y-rendimiento", "nombre": "Kernel y Rendimiento", "descripcion": "Kernel, hardware, juegos y medición responsable.", "color": "#f4f4f5", "iconKey": "linux" },
+    { "id": "cat-ricing", "slug": "personalizacion-ricing", "nombre": "Personalización (Ricing)", "descripcion": "Dotfiles, temas y escritorios personalizados y mantenibles.", "color": "#71717a", "iconKey": "neovim" },
+    { "id": "cat-cli", "slug": "herramientas-cli", "nombre": "Herramientas CLI", "descripcion": "Utilidades de terminal para trabajar con más claridad.", "color": "#cbd5e1", "iconKey": "neovim" }
+  ],
+  "etiquetas": [
+    { "id": "tag-arch", "slug": "arch-linux", "nombre": "Arch Linux", "iconKey": "archlinux" },
+    { "id": "tag-cachy", "slug": "cachyos", "nombre": "CachyOS", "iconKey": "cachyos" },
+    { "id": "tag-debian", "slug": "debian", "nombre": "Debian", "iconKey": "debian" },
+    { "id": "tag-fedora", "slug": "fedora", "nombre": "Fedora", "iconKey": "fedora" },
+    { "id": "tag-hyprland", "slug": "hyprland", "nombre": "Hyprland", "iconKey": "hyprland" },
+    { "id": "tag-kde", "slug": "kde-plasma", "nombre": "KDE Plasma", "iconKey": "kde-plasma" },
+    { "id": "tag-gnome", "slug": "gnome", "nombre": "GNOME", "iconKey": "gnome" },
+    { "id": "tag-wayland", "slug": "wayland", "nombre": "Wayland", "iconKey": "wayland" },
+    { "id": "tag-fish", "slug": "fish", "nombre": "Fish", "iconKey": "fish" },
+    { "id": "tag-bash", "slug": "bash", "nombre": "Bash", "iconKey": "bash" },
+    { "id": "tag-zsh", "slug": "zsh", "nombre": "Zsh", "iconKey": "zsh" },
+    { "id": "tag-kitty", "slug": "kitty", "nombre": "Kitty", "iconKey": "kitty" },
+    { "id": "tag-dotfiles", "slug": "dotfiles", "nombre": "Dotfiles", "iconKey": "neovim" },
+    { "id": "tag-aur", "slug": "pacman-aur", "nombre": "Pacman / AUR", "iconKey": "archlinux" },
+    { "id": "tag-proton", "slug": "proton", "nombre": "Proton", "iconKey": "proton" },
+    { "id": "tag-ubuntu", "slug": "ubuntu", "nombre": "Ubuntu", "iconKey": "ubuntu" },
+    { "id": "tag-mint", "slug": "linux-mint", "nombre": "Linux Mint", "iconKey": "linuxmint" },
+    { "id": "tag-nixos", "slug": "nixos", "nombre": "NixOS", "iconKey": "nixos" },
+    { "id": "tag-opensuse", "slug": "opensuse", "nombre": "openSUSE", "iconKey": "opensuse" },
+    { "id": "tag-sway", "slug": "sway", "nombre": "Sway", "iconKey": "sway" },
+    { "id": "tag-xfce", "slug": "xfce", "nombre": "XFCE", "iconKey": "xfce" },
+    { "id": "tag-i3", "slug": "i3", "nombre": "i3", "iconKey": "i3" },
+    { "id": "tag-cinnamon", "slug": "cinnamon", "nombre": "Cinnamon", "iconKey": "cinnamon" },
+    { "id": "tag-nushell", "slug": "nushell", "nombre": "Nushell", "iconKey": "nushell" },
+    { "id": "tag-alacritty", "slug": "alacritty", "nombre": "Alacritty", "iconKey": "alacritty" },
+    { "id": "tag-apt", "slug": "apt", "nombre": "APT", "iconKey": "terminal" },
+    { "id": "tag-pipewire", "slug": "pipewire", "nombre": "PipeWire", "iconKey": "pipewire" }
+  ],
+  "series": [
+    { "id": "ser-arch", "slug": "dominar-arch", "titulo": "Dominando Arch y sus derivados", "descripcion": "Una ruta desde la instalación reproducible hasta el mantenimiento cotidiano de Arch Linux.", "articuloIds": ["art-01", "art-02", "art-03", "art-04"], "iconKey": "archlinux" },
+    { "id": "ser-wayland", "slug": "wayland-escritorio", "titulo": "Wayland: de Plasma a Hyprland", "descripcion": "Comprende sesiones Wayland y compara escritorios y compositores con criterios prácticos.", "articuloIds": ["art-05", "art-06", "art-07", "art-08"], "iconKey": "wayland" },
+    { "id": "ser-shell", "slug": "terminal-productiva", "titulo": "Productividad en la terminal", "descripcion": "Configura Bash, Zsh, Fish y Kitty con hábitos portables y fáciles de mantener.", "articuloIds": ["art-09", "art-10", "art-11", "art-12"], "iconKey": "bash" },
+    { "id": "ser-kernel", "slug": "kernel-y-gaming", "titulo": "Kernel, rendimiento y gaming", "descripcion": "Mide el sistema antes de cambiarlo y entiende las piezas de una configuración de juego en Linux.", "articuloIds": ["art-13", "art-14", "art-15", "art-16"], "iconKey": "linux" }
+  ],
+  "articulos": [
+    {
+      "id": "art-01", "slug": "preparar-instalacion-arch", "titulo": "Antes de instalar Arch: decisiones que ahorran problemas", "extracto": "Define firmware, particionado, red y cifrado antes de iniciar la instalación; una lista breve evita improvisaciones difíciles de revertir.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Arch no instala una configuración universal: el resultado depende de decisiones explícitas sobre firmware, disco, red y arranque. Anota el modelo del equipo, el modo UEFI y el esquema de particiones antes de modificar el disco." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Inspeccionar el entorno live" },
+        { "tipo": "terminal", "titulo": "Identificar red y discos", "comandos": ["ip link", "lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS", "timedatectl status"] },
+        { "tipo": "nota", "texto": "Los comandos de particionado y formateo destruyen datos si se aplican al dispositivo equivocado. Verifica los nombres de disco y conserva una copia de seguridad." }
+      ],
+      "fechaPublicacion": "2026-10-12", "tiempoLectura": 8, "autorId": "aut-ines", "categoriaId": "cat-distros", "etiquetaIds": ["tag-arch", "tag-aur"], "serieId": "ser-arch", "ordenEnSerie": 1, "articulosRelacionadosIds": ["art-02", "art-03"], "estado": "publicado", "destacado": true
+    },
+    {
+      "id": "art-02", "slug": "pacman-actualizaciones-seguras", "titulo": "Pacman sin sorpresas: actualizar Arch con criterio", "extracto": "Entiende las actualizaciones completas, los espejos y la diferencia entre repositorios oficiales y AUR.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "En Arch conviene mantener una actualización completa del sistema. Sincronizar bases de datos e instalar solo un paquete puede dejar dependencias en versiones incompatibles con las bibliotecas ya instaladas." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Un flujo sencillo de actualización" },
+        { "tipo": "terminal", "titulo": "Actualizar repositorios oficiales", "comandos": ["sudo pacman -Syu", "pacman -Qe", "pacman -Qm"] },
+        { "tipo": "nota", "texto": "Los paquetes marcados como externos en `pacman -Qm` merecen revisión después de cambios grandes. AUR no es un repositorio oficial: inspecciona el PKGBUILD antes de compilar." }
+      ],
+      "fechaPublicacion": "2026-10-15", "tiempoLectura": 7, "autorId": "aut-ines", "categoriaId": "cat-distros", "etiquetaIds": ["tag-arch", "tag-aur"], "serieId": "ser-arch", "ordenEnSerie": 2, "articulosRelacionadosIds": ["art-01", "art-03"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-03", "slug": "aur-revisar-pkgbuild", "titulo": "AUR con responsabilidad: leer un PKGBUILD", "extracto": "Aprende qué revisar en una receta de compilación comunitaria antes de confiarle código a tu equipo.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Un ayudante de AUR automatiza descargas y compilación, pero no convierte las recetas en software auditado. El PKGBUILD es un script de shell ejecutado durante la preparación del paquete." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Revisión antes de compilar" },
+        { "tipo": "terminal", "titulo": "Descargar y revisar una receta", "comandos": ["git clone https://aur.archlinux.org/paquete-ejemplo.git", "cd paquete-ejemplo", "less PKGBUILD", "makepkg --verifysource --nobuild"] },
+        { "tipo": "lista", "items": ["Confirma las fuentes y sus sumas de verificación.", "Lee las funciones prepare(), build() y package().", "Revisa cambios recientes y comentarios de mantenimiento."] }
+      ],
+      "fechaPublicacion": "2026-10-19", "tiempoLectura": 9, "autorId": "aut-ines", "categoriaId": "cat-distros", "etiquetaIds": ["tag-arch", "tag-aur"], "serieId": "ser-arch", "ordenEnSerie": 3, "articulosRelacionadosIds": ["art-02", "art-04"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-04", "slug": "cachyos-perfiles-rendimiento", "titulo": "CachyOS: perfiles de rendimiento y expectativas", "extracto": "Qué cambia en una distribución derivada de Arch y cómo evaluar sus perfiles sin esperar mejoras mágicas.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "CachyOS combina herramientas propias y paquetes optimizados sobre una base cercana a Arch. El resultado depende del hardware, del perfil elegido y de la carga: una compilación distinta no garantiza una mejora perceptible en todas las tareas." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Comparar con una línea base" },
+        { "tipo": "terminal", "titulo": "Registrar información del equipo", "comandos": ["uname -r", "lscpu", "systemd-analyze time"] },
+        { "tipo": "nota", "texto": "Cambia una variable por vez y conserva registros comparables. Si una aplicación empeora o aparecen fallos, vuelve al perfil anterior antes de atribuir el resultado a una sola optimización." }
+      ],
+      "fechaPublicacion": "2026-10-23", "tiempoLectura": 8, "autorId": "aut-diego", "categoriaId": "cat-distros", "etiquetaIds": ["tag-cachy", "tag-arch"], "serieId": "ser-arch", "ordenEnSerie": 4, "articulosRelacionadosIds": ["art-03", "art-13"], "estado": "publicado", "destacado": true
+    },
+    {
+      "id": "art-05", "slug": "wayland-x11-diferencias", "titulo": "Wayland y X11: qué cambia para el usuario", "extracto": "Una explicación práctica de compositores, sesiones y compatibilidad sin reducir el tema a una carrera de rendimiento.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Wayland define un protocolo entre aplicaciones y compositor; no es un servidor monolítico que sustituya cada pieza del escritorio. GNOME Shell y KWin, por ejemplo, implementan sus propios compositores y políticas." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Comprobar la sesión actual" },
+        { "tipo": "terminal", "titulo": "Consultar variables de sesión", "comandos": ["echo \"$XDG_SESSION_TYPE\"", "loginctl show-session \"$XDG_SESSION_ID\" -p Type"] },
+        { "tipo": "nota", "texto": "Las aplicaciones X11 pueden ejecutarse mediante XWayland. Una diferencia de captura de pantalla o atajos suele depender de permisos y protocolos soportados, no solo de la aplicación." }
+      ],
+      "fechaPublicacion": "2026-09-20", "tiempoLectura": 7, "autorId": "aut-mateo", "categoriaId": "cat-desktop", "etiquetaIds": ["tag-wayland", "tag-gnome"], "serieId": "ser-wayland", "ordenEnSerie": 1, "articulosRelacionadosIds": ["art-06", "art-07"], "estado": "publicado", "destacado": true
+    },
+    {
+      "id": "art-06", "slug": "kde-plasma-wayland-ajustes", "titulo": "KDE Plasma en Wayland: ajustes útiles para empezar", "extracto": "Revisa escalado, pantallas y accesos directos desde una configuración inicial fácil de mantener.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Plasma permite configurar pantalla y escalado desde Preferencias del sistema. Antes de probar ajustes avanzados, comprueba la resolución y frecuencia que el monitor anuncia y confirma que la sesión activa sea Wayland." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Diagnóstico de sesión y pantalla" },
+        { "tipo": "terminal", "titulo": "Consultar servidor gráfico y salidas", "comandos": ["echo \"$XDG_SESSION_TYPE\"", "kscreen-doctor -o"] },
+        { "tipo": "lista", "items": ["Ajusta escalado por pantalla si usas monitores con densidades distintas.", "Prueba primero los atajos predeterminados.", "Registra qué cambio hiciste antes de depurar un comportamiento extraño."] }
+      ],
+      "fechaPublicacion": "2026-09-23", "tiempoLectura": 6, "autorId": "aut-mateo", "categoriaId": "cat-desktop", "etiquetaIds": ["tag-kde", "tag-wayland"], "serieId": "ser-wayland", "ordenEnSerie": 2, "articulosRelacionadosIds": ["art-05", "art-08"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-07", "slug": "gnome-extensiones-con-cuidado", "titulo": "GNOME: elegir extensiones sin fragilizar el escritorio", "extracto": "Evalúa compatibilidad y mantenimiento de extensiones antes de añadirlas a tu flujo diario.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Las extensiones pueden adaptar GNOME Shell a un flujo de trabajo concreto, pero interactúan con una interfaz que evoluciona entre versiones. Prioriza proyectos mantenidos y evita instalar varias extensiones que modifican el mismo elemento." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Diagnosticar extensiones" },
+        { "tipo": "terminal", "titulo": "Consultar extensiones instaladas", "comandos": ["gnome-extensions list", "gnome-extensions info nombre-extension", "gnome-shell --version"] },
+        { "tipo": "nota", "texto": "Mantén un método de recuperación accesible. Si la sesión gráfica no inicia bien, una consola TTY permite desactivar una extensión sin depender del escritorio." }
+      ],
+      "fechaPublicacion": "2026-09-27", "tiempoLectura": 7, "autorId": "aut-mateo", "categoriaId": "cat-desktop", "etiquetaIds": ["tag-gnome", "tag-wayland"], "serieId": "ser-wayland", "ordenEnSerie": 3, "articulosRelacionadosIds": ["art-05", "art-08"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-08", "slug": "hyprland-configuracion-inicial", "titulo": "Hyprland: una configuración inicial entendible", "extracto": "Organiza los primeros ajustes del compositor y conserva una ruta de recuperación al experimentar.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Hyprland es un compositor dinámico de Wayland configurable mediante archivos de texto. Empieza por entradas, monitores y unas pocas reglas; añadir scripts antes de comprender el flujo complica el diagnóstico." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Validar y recargar la configuración" },
+        { "tipo": "terminal", "titulo": "Comprobar configuración y sesión", "comandos": ["hyprctl version", "hyprctl monitors", "hyprctl reload"] },
+        { "tipo": "nota", "texto": "Guarda una copia funcional del archivo antes de modificarlo y conserva una TTY disponible. Los nombres de salida y opciones varían según hardware y versión." }
+      ],
+      "fechaPublicacion": "2026-10-01", "tiempoLectura": 8, "autorId": "aut-samira", "categoriaId": "cat-desktop", "etiquetaIds": ["tag-hyprland", "tag-wayland", "tag-dotfiles"], "serieId": "ser-wayland", "ordenEnSerie": 4, "articulosRelacionadosIds": ["art-06", "art-07"], "estado": "publicado", "destacado": true
+    },
+    {
+      "id": "art-09", "slug": "bash-aliases-y-funciones", "titulo": "Bash: alias y funciones que sí sobreviven al paso del tiempo", "extracto": "Separa atajos simples de tareas con argumentos y evita sorpresas al compartir comandos entre equipos.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Los alias son cómodos para reemplazos breves; las funciones permiten parámetros, validación y mensajes claros. Un alias largo con lógica oculta suele ser más difícil de depurar que una función con nombre explícito." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Una función con argumento" },
+        { "tipo": "terminal", "titulo": "Crear una función de directorio", "comandos": ["croot() { cd \"${1:-$HOME}\"; }", "type croot", "declare -f croot"] },
+        { "tipo": "nota", "texto": "Coloca la función en un archivo cargado desde Bash y documenta cualquier comportamiento que modifique archivos o el entorno." }
+      ],
+      "fechaPublicacion": "2026-08-14", "tiempoLectura": 6, "autorId": "aut-lucia", "categoriaId": "cat-shell", "etiquetaIds": ["tag-bash", "tag-dotfiles"], "serieId": "ser-shell", "ordenEnSerie": 1, "articulosRelacionadosIds": ["art-10", "art-11"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-10", "slug": "zsh-completado-historial", "titulo": "Zsh: completar comandos y consultar el historial", "extracto": "Configura las funciones esenciales de Zsh y entiende qué carga tu archivo de inicio.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Zsh ofrece expansión y completado potentes, pero la configuración se vuelve lenta si se inicializan muchos plugins en cada terminal. Construye el archivo de inicio por etapas y mide antes de agregar más." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Habilitar completado nativo" },
+        { "tipo": "terminal", "titulo": "Inicialización mínima", "comandos": ["autoload -Uz compinit", "compinit", "print -r -- $HISTFILE"] },
+        { "tipo": "lista", "items": ["Usa un archivo de historial con permisos privados.", "Distingue opciones de sesión de opciones del sistema.", "Compara el tiempo de inicio con y sin plugins."] }
+      ],
+      "fechaPublicacion": "2026-08-18", "tiempoLectura": 7, "autorId": "aut-lucia", "categoriaId": "cat-shell", "etiquetaIds": ["tag-zsh", "tag-dotfiles"], "serieId": "ser-shell", "ordenEnSerie": 2, "articulosRelacionadosIds": ["art-09", "art-11"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-11", "slug": "fish-shell-un-comienzo", "titulo": "Fish Shell: una shell amigable sin abandonar la portabilidad", "extracto": "Prueba sugerencias y sintaxis interactiva de Fish manteniendo tus scripts compatibles con POSIX cuando haga falta.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Fish prioriza una experiencia interactiva con sugerencias y resaltado integrados. Su sintaxis no es Bash: los scripts de automatización deben indicar el intérprete esperado y no asumir que una shell interactiva ejecutará código portable." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Variables y funciones en Fish" },
+        { "tipo": "terminal", "titulo": "Comandos interactivos", "comandos": ["set -gx EDITOR nvim", "function croot; cd $argv[1]; end", "functions croot"] },
+        { "tipo": "nota", "texto": "Para scripts que deben correr en distintos sistemas, usa un intérprete común como `/bin/sh` y prueba el script en el entorno objetivo." }
+      ],
+      "fechaPublicacion": "2026-08-22", "tiempoLectura": 7, "autorId": "aut-lucia", "categoriaId": "cat-shell", "etiquetaIds": ["tag-fish", "tag-bash"], "serieId": "ser-shell", "ordenEnSerie": 3, "articulosRelacionadosIds": ["art-09", "art-12"], "estado": "publicado", "destacado": true
+    },
+    {
+      "id": "art-12", "slug": "kitty-terminal-perfiles", "titulo": "Kitty: perfiles de terminal legibles y reproducibles", "extracto": "Mantén fuentes, colores y atajos en una configuración clara que puedas portar a otro equipo.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Kitty lee su configuración desde `kitty.conf` y puede recargarla sin cerrar todas las ventanas. Separa preferencias visuales de atajos y conserva un tema con contraste suficiente para sesiones largas." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Encontrar la configuración activa" },
+        { "tipo": "terminal", "titulo": "Inspección y recarga", "comandos": ["kitty --debug-config", "kitty @ load-config", "kitty +kitten themes"] },
+        { "tipo": "lista", "items": ["Guarda la fuente usada y su instalación documentada.", "Evita codificar rutas personales en atajos compartidos.", "Sincroniza el archivo con Git y revisa los cambios antes de desplegarlos."] }
+      ],
+      "fechaPublicacion": "2026-08-26", "tiempoLectura": 6, "autorId": "aut-samira", "categoriaId": "cat-shell", "etiquetaIds": ["tag-kitty", "tag-dotfiles"], "serieId": "ser-shell", "ordenEnSerie": 4, "articulosRelacionadosIds": ["art-10", "art-11"], "estado": "en_revision", "destacado": false
+    },
+    {
+      "id": "art-13", "slug": "medir-rendimiento-linux", "titulo": "Medir antes de optimizar: una línea base en Linux", "extracto": "Registra CPU, memoria, almacenamiento y tiempos para que una optimización tenga una comparación verificable.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Una sensación de lentitud no identifica la causa. Define una tarea reproducible, registra condiciones ambientales y repite la medición; si cambias varias opciones a la vez, pierdes capacidad para atribuir el resultado." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Capturar una primera muestra" },
+        { "tipo": "terminal", "titulo": "Información del sistema", "comandos": ["uname -a", "free -h", "iostat -xz 1 3", "systemd-analyze"] },
+        { "tipo": "nota", "texto": "Instala herramientas como `sysstat` desde el gestor de paquetes de tu distribución. Una medición aislada no demuestra una mejora general." }
+      ],
+      "fechaPublicacion": "2026-07-10", "tiempoLectura": 8, "autorId": "aut-diego", "categoriaId": "cat-kernel", "etiquetaIds": ["tag-arch", "tag-proton"], "serieId": "ser-kernel", "ordenEnSerie": 1, "articulosRelacionadosIds": ["art-14", "art-04"], "estado": "publicado", "destacado": true
+    },
+    {
+      "id": "art-14", "slug": "elegir-kernel-linux", "titulo": "Elegir kernel en Linux: estabilidad antes que números", "extracto": "Compara kernels soportados por tu distribución atendiendo a hardware, actualizaciones y recuperación.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "El kernel estándar de la distribución suele ser la opción más sencilla de mantener porque recibe actualizaciones integradas con el resto del sistema. Un kernel alternativo puede atender un requisito concreto, pero introduce otra ruta de diagnóstico." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Registrar versión y módulos" },
+        { "tipo": "terminal", "titulo": "Consultar kernel y módulos", "comandos": ["uname -r", "lspci -k", "lsmod | head"] },
+        { "tipo": "nota", "texto": "Antes de cambiar de kernel, confirma cómo seleccionarlo en el cargador de arranque y conserva una opción funcional instalada." }
+      ],
+      "fechaPublicacion": "2026-07-14", "tiempoLectura": 7, "autorId": "aut-diego", "categoriaId": "cat-kernel", "etiquetaIds": ["tag-arch", "tag-cachy"], "serieId": "ser-kernel", "ordenEnSerie": 2, "articulosRelacionadosIds": ["art-13", "art-15"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-15", "slug": "proton-juegos-linux", "titulo": "Proton y juegos en Linux: una lista de diagnóstico", "extracto": "Revisa compatibilidad, controladores y registros antes de cambiar opciones de lanzamiento al azar.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Proton combina Wine y componentes adicionales para ejecutar juegos de Windows en Steam. La compatibilidad cambia por juego, versión y controlador; consulta primero la ficha y los informes recientes de la comunidad." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Diagnóstico por capas" },
+        { "tipo": "terminal", "titulo": "Comprobar controladores", "comandos": ["vulkaninfo --summary", "glxinfo -B", "journalctl -b -p warning"] },
+        { "tipo": "lista", "items": ["Prueba la versión de Proton recomendada para ese título.", "Activa registros solo durante el diagnóstico y revisa su contenido.", "Cambia una opción de lanzamiento por vez y anota el resultado."] }
+      ],
+      "fechaPublicacion": "2026-07-18", "tiempoLectura": 9, "autorId": "aut-diego", "categoriaId": "cat-kernel", "etiquetaIds": ["tag-proton", "tag-cachy"], "serieId": "ser-kernel", "ordenEnSerie": 3, "articulosRelacionadosIds": ["art-14", "art-16"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-16", "slug": "temperatura-y-energia-linux", "titulo": "Temperatura y energía: observar el equipo mientras juegas", "extracto": "Usa sensores y registros para detectar límites térmicos sin aplicar perfiles agresivos a ciegas.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Las temperaturas dependen de la carga, ventilación, sensores y firmware. Observa el comportamiento durante una sesión representativa y compara con las especificaciones del fabricante antes de ajustar límites." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Lecturas básicas de sensores" },
+        { "tipo": "terminal", "titulo": "Consultar sensores y mensajes del kernel", "comandos": ["sensors", "journalctl -k -b | grep -iE 'thermal|throttl'"] },
+        { "tipo": "nota", "texto": "Los nombres de sensores no son uniformes. Evita escribir valores de control térmico sin conocer el hardware y el método de recuperación." }
+      ],
+      "fechaPublicacion": "2026-07-22", "tiempoLectura": 6, "autorId": "aut-diego", "categoriaId": "cat-kernel", "etiquetaIds": ["tag-proton", "tag-fedora"], "serieId": "ser-kernel", "ordenEnSerie": 4, "articulosRelacionadosIds": ["art-13", "art-15"], "estado": "en_revision", "destacado": false
+    },
+    {
+      "id": "art-17", "slug": "dotfiles-con-gnu-stow", "titulo": "Dotfiles versionados con GNU Stow", "extracto": "Organiza configuraciones en un repositorio y crea enlaces simbólicos sin copiar archivos por todo el sistema.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "GNU Stow administra árboles de archivos mediante enlaces simbólicos. Mantén cada programa en su propio directorio para poder desplegar solo la configuración que realmente usas." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Estructura y despliegue" },
+        { "tipo": "terminal", "titulo": "Ejemplo de repositorio", "comandos": ["mkdir -p ~/dotfiles/nvim/.config/nvim", "cd ~/dotfiles", "stow nvim", "stow -D nvim"] },
+        { "tipo": "nota", "texto": "Revisa qué archivos existentes coinciden con los destinos antes de desplegar; Stow no debe reemplazar a ciegas configuraciones locales valiosas." }
+      ],
+      "fechaPublicacion": "2026-06-11", "tiempoLectura": 7, "autorId": "aut-samira", "categoriaId": "cat-ricing", "etiquetaIds": ["tag-dotfiles", "tag-arch"], "articulosRelacionadosIds": ["art-18", "art-08"], "estado": "publicado", "destacado": true
+    },
+    {
+      "id": "art-18", "slug": "git-config-terminal", "titulo": "Git desde la terminal: configuración que evita errores comunes", "extracto": "Define identidad, editor y ramas predeterminadas; aprende a inspeccionar la configuración efectiva.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Git combina valores de sistema, usuario y repositorio. Antes de depurar un comportamiento, consulta el origen de cada valor y recuerda que una opción local puede sobrescribir la configuración global." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Consultar y configurar valores" },
+        { "tipo": "terminal", "titulo": "Configuración inicial", "comandos": ["git config --list --show-origin", "git config --global user.name \"Tu Nombre\"", "git config --global init.defaultBranch main"] },
+        { "tipo": "lista", "items": ["No configures una dirección de correo que no quieras asociar a commits.", "Elige un editor instalado y disponible en la terminal.", "Inspecciona la configuración del repositorio cuando el valor global no tenga efecto."] }
+      ],
+      "fechaPublicacion": "2026-06-15", "tiempoLectura": 5, "autorId": "aut-samira", "categoriaId": "cat-cli", "etiquetaIds": ["tag-dotfiles", "tag-bash"], "articulosRelacionadosIds": ["art-17", "art-19"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-19", "slug": "ripgrep-busqueda-proyectos", "titulo": "Buscar en proyectos grandes con ripgrep", "extracto": "Combina patrones, globs y contexto para encontrar referencias sin recorrer dependencias innecesarias.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "ripgrep respeta reglas de exclusión como `.gitignore` por defecto y ofrece salida legible para búsquedas recurrentes. Ajusta el alcance mediante globs en vez de copiar resultados enormes a un editor." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Búsquedas enfocadas" },
+        { "tipo": "terminal", "titulo": "Ejemplos de consulta", "comandos": ["rg \"TODO|FIXME\" src", "rg -n -C 2 \"function nombre\" --glob '*.ts'", "rg --files -g '*.astro'"] },
+        { "tipo": "nota", "texto": "Usa `--fixed-strings` cuando el patrón contenga caracteres que no quieras interpretar como expresión regular." }
+      ],
+      "fechaPublicacion": "2026-06-20", "tiempoLectura": 5, "autorId": "aut-lucia", "categoriaId": "cat-cli", "etiquetaIds": ["tag-bash", "tag-fish"], "articulosRelacionadosIds": ["art-18", "art-20"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-20", "slug": "tmux-sesiones-persistentes", "titulo": "tmux: sesiones persistentes para trabajo remoto", "extracto": "Separa sesiones de terminal del ciclo de vida de una conexión SSH y vuelve a adjuntarte cuando lo necesites.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "tmux mantiene sesiones y procesos de terminal en el servidor aunque la conexión SSH se interrumpa. No sustituye una copia de seguridad: una sesión persistente puede seguir ejecutando comandos que modifiquen datos." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Crear y recuperar una sesión" },
+        { "tipo": "terminal", "titulo": "Flujo básico", "comandos": ["tmux new -s mantenimiento", "tmux ls", "tmux attach -t mantenimiento", "tmux kill-session -t mantenimiento"] },
+        { "tipo": "nota", "texto": "Antes de desconectarte, confirma qué procesos siguen ejecutándose y en qué directorio. Evita dejar tareas destructivas sin supervisión." }
+      ],
+      "fechaPublicacion": "2026-06-24", "tiempoLectura": 6, "autorId": "aut-lucia", "categoriaId": "cat-cli", "etiquetaIds": ["tag-bash", "tag-zsh"], "articulosRelacionadosIds": ["art-19", "art-21"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-21", "slug": "debian-servicios-systemd", "titulo": "Debian y systemd: leer el estado de un servicio", "extracto": "Consulta logs y estado antes de reiniciar un servicio o editar sus unidades.", "contenido": [
+        { "tipo": "parrafo", "texto": "systemd permite inspeccionar servicios sin adivinar si el proceso está activo. Empieza por el estado y los registros recientes para separar errores de configuración de fallos de dependencias." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Inspección sin modificar el servicio" },
+        { "tipo": "terminal", "titulo": "Estado y registros", "comandos": ["systemctl status nombre-servicio", "journalctl -u nombre-servicio -b --no-pager", "systemctl list-units --failed"] },
+        { "tipo": "nota", "texto": "Sustituye el nombre de ejemplo por el servicio real. Revisa la documentación del paquete antes de cambiar unidades del sistema." }
+      ],
+      "fechaPublicacion": "2026-06-28", "tiempoLectura": 6, "autorId": "aut-ines", "categoriaId": "cat-distros", "etiquetaIds": ["tag-debian", "tag-bash"], "articulosRelacionadosIds": ["art-22", "art-23"], "estado": "borrador", "destacado": false
+    },
+    {
+      "id": "art-22", "slug": "fedora-capas-paquetes", "titulo": "Fedora: entender repositorios y capas de paquetes", "extracto": "Distingue paquetes del sistema de instalaciones aisladas y documenta cómo retirar cada herramienta.", "contenido": [
+        { "tipo": "parrafo", "texto": "Fedora ofrece varias vías de instalación, entre ellas RPM del sistema y aplicaciones empaquetadas en formatos aislados. Elegir una vía implica entender dónde se guardan los datos y cómo se actualiza." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Consultar paquetes RPM" },
+        { "tipo": "terminal", "titulo": "Búsqueda e información de paquetes", "comandos": ["dnf info nombre-paquete", "dnf repoquery --installed", "flatpak list --app"] },
+        { "tipo": "nota", "texto": "No mezcles repositorios de terceros sin revisar su soporte para tu versión de Fedora. Anota el origen de una aplicación para saber cómo actualizarla o desinstalarla." }
+      ],
+      "fechaPublicacion": "2026-07-02", "tiempoLectura": 7, "autorId": "aut-ines", "categoriaId": "cat-distros", "etiquetaIds": ["tag-fedora", "tag-gnome"], "articulosRelacionadosIds": ["art-21", "art-24"], "estado": "borrador", "destacado": false
+    },
+    {
+      "id": "art-23", "slug": "respaldo-configuracion-home", "titulo": "Respaldar configuraciones personales con una política simple", "extracto": "Decide qué respaldar, dónde y cómo comprobar que una restauración realmente funciona.", "contenido": [
+        { "tipo": "parrafo", "texto": "Sin una restauración probada, un respaldo es solo una copia que quizá no sirva. Separa configuraciones versionables de secretos y datos personales, y define una frecuencia que puedas mantener." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Inspeccionar el contenido antes de sincronizar" },
+        { "tipo": "terminal", "titulo": "Vista previa con rsync", "comandos": ["rsync -avhn --exclude='.cache/' ~/.config/ /ruta/respaldo/config/"] },
+        { "tipo": "nota", "texto": "La opción `-n` muestra una simulación sin copiar. Revisa exclusiones y destino con cuidado antes de quitarla; nunca publiques tokens o claves dentro de dotfiles." }
+      ],
+      "fechaPublicacion": "2026-07-06", "tiempoLectura": 8, "autorId": "aut-samira", "categoriaId": "cat-ricing", "etiquetaIds": ["tag-dotfiles", "tag-debian"], "articulosRelacionadosIds": ["art-17", "art-21"], "estado": "archivado", "destacado": false
+    },
+    {
+      "id": "art-24", "slug": "systemd-analyze-arranque", "titulo": "Analizar el arranque con systemd-analyze", "extracto": "Identifica unidades que esperan durante el arranque antes de deshabilitar servicios que podrían ser necesarios.", "contenido": [
+        { "tipo": "parrafo", "texto": "systemd-analyze ayuda a entender el tiempo de arranque y las dependencias activadas. La unidad que más tarda no siempre es la causa raíz: puede estar esperando red, almacenamiento o hardware." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Consultar la cadena crítica" },
+        { "tipo": "terminal", "titulo": "Informes de arranque", "comandos": ["systemd-analyze time", "systemd-analyze blame", "systemd-analyze critical-chain"] },
+        { "tipo": "nota", "texto": "No deshabilites servicios solo por aparecer arriba en la lista. Investiga su función y conserva una forma de reactivarlos si afectan dispositivos o sesiones." }
+      ],
+      "fechaPublicacion": "2026-07-09", "tiempoLectura": 5, "autorId": "aut-diego", "categoriaId": "cat-kernel", "etiquetaIds": ["tag-fedora", "tag-debian"], "articulosRelacionadosIds": ["art-13", "art-23"], "estado": "archivado", "destacado": false
+    },
+    {
+      "id": "art-25", "slug": "ubuntu-versiones-lts", "titulo": "Ubuntu LTS: elegir una edición y planificar actualizaciones", "extracto": "Compara ciclos de soporte, sabores oficiales y rutas de actualización antes de instalar Ubuntu en tu equipo.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Ubuntu publica versiones intermedias y versiones LTS con ventanas de soporte diferentes. Para una estación de trabajo que prefieres mantener estable, revisa la edición, el ciclo de vida y los componentes que reciban soporte antes de elegir." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Confirmar versión y soporte instalado" },
+        { "tipo": "terminal", "titulo": "Consultar la base del sistema", "comandos": ["lsb_release -a", "apt policy", "ubuntu-drivers devices"] },
+        { "tipo": "nota", "texto": "Haz una copia de seguridad antes de una actualización de versión y revisa las notas de publicación. Evita mezclar repositorios de distintas versiones de Ubuntu." }
+      ],
+      "fechaPublicacion": "2026-05-11", "tiempoLectura": 7, "autorId": "aut-ines", "categoriaId": "cat-distros", "etiquetaIds": ["tag-ubuntu", "tag-apt"], "articulosRelacionadosIds": ["art-21", "art-26"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-26", "slug": "linux-mint-entorno-cinnamon", "titulo": "Linux Mint y Cinnamon: un escritorio familiar con opciones claras", "extracto": "Conoce las ediciones de Mint, la relación con Ubuntu y los controles principales del escritorio Cinnamon.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Linux Mint ofrece ediciones con distintos entornos; Cinnamon es la opción desarrollada por el proyecto y la más reconocible. Aunque muchas ediciones se basan en Ubuntu, verifica la base concreta antes de seguir instrucciones de paquetes o controladores." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Identificar edición y sesión" },
+        { "tipo": "terminal", "titulo": "Información de distribución y escritorio", "comandos": ["cat /etc/linuxmint/info", "echo \"$XDG_CURRENT_DESKTOP\"", "cinnamon --version"] },
+        { "tipo": "lista", "items": ["Ajusta paneles y applets desde la configuración del escritorio.", "Usa el gestor de actualizaciones para revisar cambios disponibles.", "Consulta la documentación de Mint antes de añadir repositorios externos."] }
+      ],
+      "fechaPublicacion": "2026-05-15", "tiempoLectura": 7, "autorId": "aut-mateo", "categoriaId": "cat-desktop", "etiquetaIds": ["tag-mint", "tag-cinnamon", "tag-ubuntu"], "articulosRelacionadosIds": ["art-25", "art-32"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-27", "slug": "nixos-configuracion-declarativa", "titulo": "NixOS: empezar con una configuración declarativa", "extracto": "Entiende la configuración del sistema como código y aprende a generar una nueva generación reversible.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "NixOS describe gran parte del sistema en una configuración declarativa. En lugar de recordar una secuencia de cambios manuales, puedes revisar las opciones declaradas, construir una generación y volver a una anterior desde el cargador si algo falla." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Probar cambios de forma controlada" },
+        { "tipo": "terminal", "titulo": "Validar y aplicar configuración", "comandos": ["sudo nixos-rebuild dry-build", "sudo nixos-rebuild test", "sudo nixos-rebuild switch", "nixos-rebuild list-generations"] },
+        { "tipo": "nota", "texto": "Una configuración de ejemplo puede habilitar servicios o modificar opciones sensibles. Lee las opciones y conserva una generación conocida antes de aplicar cambios amplios." }
+      ],
+      "fechaPublicacion": "2026-05-19", "tiempoLectura": 9, "autorId": "aut-samira", "categoriaId": "cat-distros", "etiquetaIds": ["tag-nixos", "tag-dotfiles"], "articulosRelacionadosIds": ["art-17", "art-28"], "estado": "publicado", "destacado": true
+    },
+    {
+      "id": "art-28", "slug": "opensuse-snapper-btrfs", "titulo": "openSUSE y Snapper: entender las instantáneas Btrfs", "extracto": "Explora cómo las instantáneas pueden facilitar la recuperación sin confundirlas con una copia de seguridad externa.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Algunas instalaciones de openSUSE usan Btrfs y Snapper para conservar instantáneas antes y después de cambios del sistema. Esto ayuda a recuperar el estado de archivos y configuración, pero las instantáneas en el mismo disco no protegen ante la pérdida física de ese disco." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Inspeccionar instantáneas disponibles" },
+        { "tipo": "terminal", "titulo": "Consultar configuración y snapshots", "comandos": ["sudo snapper list-configs", "sudo snapper -c root list", "sudo btrfs filesystem usage /"] },
+        { "tipo": "nota", "texto": "La disposición de subvolúmenes depende del instalador y la versión. Revisa la configuración real antes de borrar instantáneas o intentar una reversión." }
+      ],
+      "fechaPublicacion": "2026-05-23", "tiempoLectura": 8, "autorId": "aut-ines", "categoriaId": "cat-distros", "etiquetaIds": ["tag-opensuse", "tag-bash"], "articulosRelacionadosIds": ["art-27", "art-23"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-29", "slug": "sway-compositor-wayland", "titulo": "Sway: un compositor Wayland con flujo de trabajo de mosaico", "extracto": "Configura atajos y salidas en Sway manteniendo un archivo legible y una sesión de recuperación.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Sway implementa un flujo de mosaico para Wayland y utiliza una configuración familiar para quienes conocen i3. Aun así, los protocolos de Wayland y las herramientas auxiliares cambian la forma de gestionar portales, captura de pantalla y bloqueo." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Consultar y recargar la configuración" },
+        { "tipo": "terminal", "titulo": "Validación de Sway", "comandos": ["sway --version", "sway -C -c ~/.config/sway/config", "swaymsg -t get_outputs"] },
+        { "tipo": "lista", "items": ["Empieza por el modificador, terminal y atajos de salida.", "Usa herramientas compatibles con Wayland para capturas y portales.", "Conserva una TTY accesible mientras ajustas la sesión gráfica."] }
+      ],
+      "fechaPublicacion": "2026-05-27", "tiempoLectura": 8, "autorId": "aut-mateo", "categoriaId": "cat-desktop", "etiquetaIds": ["tag-sway", "tag-wayland", "tag-i3"], "articulosRelacionadosIds": ["art-08", "art-30"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-30", "slug": "xfce-escritorio-modular", "titulo": "XFCE: un escritorio ligero que puedes adaptar por partes", "extracto": "Ajusta paneles, sesión y aplicaciones predeterminadas sin perder de vista qué componente aporta cada función.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "XFCE reúne componentes configurables para panel, gestor de ventanas, sesión y preferencias. Su diseño modular permite cambiar una pieza sin sustituir el escritorio completo, aunque conviene saber qué servicio controla cada ajuste." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Inspeccionar componentes de la sesión" },
+        { "tipo": "terminal", "titulo": "Herramientas de XFCE", "comandos": ["xfce4-session --version", "xfconf-query -c xfce4-panel -lv", "xfce4-settings-manager"] },
+        { "tipo": "nota", "texto": "Guarda una copia de las preferencias antes de importar configuraciones ajenas. Los nombres de canales y propiedades dependen de los componentes instalados." }
+      ],
+      "fechaPublicacion": "2026-05-31", "tiempoLectura": 6, "autorId": "aut-mateo", "categoriaId": "cat-desktop", "etiquetaIds": ["tag-xfce", "tag-debian"], "articulosRelacionadosIds": ["art-06", "art-29"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-31", "slug": "i3-configuracion-mosaico", "titulo": "i3: crear un flujo de mosaico fácil de recordar", "extracto": "Construye una configuración mínima con atajos coherentes, validación y un método para volver atrás.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "i3 es un gestor de ventanas de mosaico para X11. Una configuración inicial útil no necesita decenas de reglas: define un modificador, una terminal, un lanzador y combinaciones que puedas recordar." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Validar antes de recargar" },
+        { "tipo": "terminal", "titulo": "Comprobar el archivo de configuración", "comandos": ["i3 -C -c ~/.config/i3/config", "i3-msg -t get_version", "i3-msg reload"] },
+        { "tipo": "nota", "texto": "No mezcles este flujo de X11 con herramientas específicas de Wayland. Mantén una sesión alternativa disponible durante la personalización." }
+      ],
+      "fechaPublicacion": "2026-06-04", "tiempoLectura": 7, "autorId": "aut-samira", "categoriaId": "cat-desktop", "etiquetaIds": ["tag-i3", "tag-dotfiles"], "articulosRelacionadosIds": ["art-29", "art-08"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-32", "slug": "cinnamon-paneles-applet", "titulo": "Cinnamon: organizar paneles y applets con intención", "extracto": "Personaliza el escritorio de forma gradual y conserva un modo sencillo de recuperar una disposición estable.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Cinnamon permite combinar paneles, applets y extensiones para adaptar el espacio de trabajo. Cambia primero la posición y el contenido del panel; instala complementos adicionales solo si cubren una necesidad concreta." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Explorar la configuración del escritorio" },
+        { "tipo": "terminal", "titulo": "Consultar la sesión", "comandos": ["echo \"$XDG_CURRENT_DESKTOP\"", "cinnamon --version", "gsettings list-schemas | grep -i cinnamon"] },
+        { "tipo": "lista", "items": ["Registra qué applets agregaste para facilitar la depuración.", "Comprueba compatibilidad con la versión instalada.", "Prueba el cambio durante una sesión antes de replicarlo en otros equipos."] }
+      ],
+      "fechaPublicacion": "2026-06-08", "tiempoLectura": 6, "autorId": "aut-mateo", "categoriaId": "cat-desktop", "etiquetaIds": ["tag-cinnamon", "tag-mint"], "articulosRelacionadosIds": ["art-26", "art-30"], "estado": "en_revision", "destacado": false
+    },
+    {
+      "id": "art-33", "slug": "nushell-datos-estructurados", "titulo": "Nushell: explorar datos estructurados desde la terminal", "extracto": "Descubre el pipeline tipado de Nushell y cuándo conviene frente a una shell POSIX tradicional.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Nushell trata muchas salidas como tablas y registros, lo que facilita filtrar datos estructurados sin encadenar tantas expresiones de texto. Su sintaxis es propia: no reemplaza Bash para scripts POSIX ni ejecuta sus funciones sin adaptación." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Filtrar y seleccionar campos" },
+        { "tipo": "terminal", "titulo": "Ejemplos de pipeline", "comandos": ["ls | where type == file", "ps | sort-by cpu", "open package.json | get scripts"] },
+        { "tipo": "nota", "texto": "Comprueba la documentación de la versión instalada; los comandos y nombres de campos pueden variar entre releases." }
+      ],
+      "fechaPublicacion": "2026-06-12", "tiempoLectura": 7, "autorId": "aut-lucia", "categoriaId": "cat-shell", "etiquetaIds": ["tag-nushell", "tag-fish"], "articulosRelacionadosIds": ["art-11", "art-34"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-34", "slug": "alacritty-configuracion", "titulo": "Alacritty: una configuración compacta y portable", "extracto": "Ajusta fuente, dimensiones y combinaciones sin acoplar la terminal a un único escritorio.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "Alacritty es un emulador de terminal configurable mediante TOML o YAML según la versión. Mantén pocas opciones en el archivo principal y consulta la documentación instalada para evitar copiar sintaxis obsoleta." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Localizar y validar ajustes" },
+        { "tipo": "terminal", "titulo": "Consultar configuración disponible", "comandos": ["alacritty --version", "alacritty --help", "man alacritty"] },
+        { "tipo": "lista", "items": ["Define una fuente que esté instalada en tus sistemas.", "Evita incluir rutas absolutas específicas de una máquina.", "Versiona el archivo y prueba cambios pequeños antes de compartirlos."] }
+      ],
+      "fechaPublicacion": "2026-06-16", "tiempoLectura": 6, "autorId": "aut-samira", "categoriaId": "cat-shell", "etiquetaIds": ["tag-alacritty", "tag-kitty", "tag-dotfiles"], "articulosRelacionadosIds": ["art-12", "art-33"], "estado": "publicado", "destacado": false
+    },
+    {
+      "id": "art-35", "slug": "apt-fuentes-y-actualizaciones", "titulo": "APT: fuentes, actualizaciones y paquetes retenidos", "extracto": "Inspecciona el origen de los paquetes y realiza actualizaciones con una comprensión clara de sus efectos.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "APT resuelve dependencias a partir de las fuentes configuradas para la distribución. Antes de instalar paquetes de terceros, comprueba qué repositorios están habilitados y si corresponden a tu versión de Debian o Ubuntu." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Inspección antes de instalar" },
+        { "tipo": "terminal", "titulo": "Consultar políticas y actualizaciones", "comandos": ["apt policy nombre-paquete", "apt list --upgradable", "apt-mark showhold", "sudo apt update"] },
+        { "tipo": "nota", "texto": "`apt update` actualiza índices, no instala actualizaciones. Lee el resumen de `apt upgrade` antes de confirmar y no ejecutes comandos administrativos que no comprendas." }
+      ],
+      "fechaPublicacion": "2026-06-20", "tiempoLectura": 8, "autorId": "aut-ines", "categoriaId": "cat-distros", "etiquetaIds": ["tag-apt", "tag-debian", "tag-ubuntu"], "articulosRelacionadosIds": ["art-21", "art-25"], "estado": "borrador", "destacado": false
+    },
+    {
+      "id": "art-36", "slug": "pipewire-audio-linux", "titulo": "PipeWire en Linux: diagnosticar audio y dispositivos", "extracto": "Comprueba servicios, nodos y perfiles antes de cambiar configuraciones de audio a ciegas.",
+      "contenido": [
+        { "tipo": "parrafo", "texto": "PipeWire gestiona audio y, en muchos escritorios, también flujos multimedia y compatibilidad con aplicaciones que esperan PulseAudio. El dispositivo visible y su perfil dependen del servidor, las políticas de sesión y el hardware conectado." },
+        { "tipo": "titulo", "nivel": 2, "texto": "Inspeccionar servicios y conexiones" },
+        { "tipo": "terminal", "titulo": "Estado de audio de usuario", "comandos": ["systemctl --user status pipewire pipewire-pulse wireplumber", "wpctl status", "pw-cli info 0"] },
+        { "tipo": "nota", "texto": "No reinicies todos los servicios de audio como primer paso. Guarda la salida de diagnóstico y comprueba la documentación de tu distribución, ya que el gestor de sesión puede variar." }
+      ],
+      "fechaPublicacion": "2026-06-24", "tiempoLectura": 7, "autorId": "aut-diego", "categoriaId": "cat-kernel", "etiquetaIds": ["tag-pipewire", "tag-wayland"], "articulosRelacionadosIds": ["art-05", "art-15"], "estado": "archivado", "destacado": false
+    }
+  ]
+}

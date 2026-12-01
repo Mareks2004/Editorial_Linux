@@ -1,0 +1,81 @@
+---
+import ArticleContent from '../../components/ArticleContent.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import SeriesNavigator from '../../components/SeriesNavigator.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import TechLogo from '../../components/TechLogo.astro';
+import { getArticuloHidratado, getArticulosHidratados } from '../../services/editorialApi';
+import { formatearFecha, minutosLectura } from '../../lib/format';
+import { withBase } from '../../utils/url';
+
+export function getStaticPaths() {
+  return getArticulosHidratados().map((articulo) => ({
+    params: { slug: articulo.slug },
+    props: { slug: articulo.slug },
+  }));
+}
+
+const articulo = getArticuloHidratado(Astro.props.slug);
+if (!articulo) throw new Error(`No se encontró el artículo "${Astro.props.slug}"`);
+const relacionados = articulo.relacionados;
+---
+
+<SiteLayout title={articulo.titulo} description={articulo.extracto}>
+  <div class="mx-auto max-w-4xl">
+    <nav aria-label="Migas de pan" class="mb-8 font-mono text-xs text-zinc-500">
+      <a href={withBase('/')} class="hover:text-white">Explorar</a><span class="px-2 text-zinc-700">/</span>
+      <a href={withBase(`/categorias/${articulo.categoria.slug}/`)} class="hover:text-white">{articulo.categoria.nombre}</a>
+    </nav>
+    <article>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href={withBase(`/categorias/${articulo.categoria.slug}/`)} class="chip chip-link">
+          <TechLogo iconKey={articulo.categoria.iconKey} label={articulo.categoria.nombre} size={14} decorative />
+          {articulo.categoria.nombre}
+        </a>
+        <span class="font-mono text-xs text-zinc-500">{formatearFecha(articulo.fechaPublicacion)}</span>
+        <span class="font-mono text-xs text-zinc-500">{minutosLectura(articulo.tiempoLectura)}</span>
+        <span data-badge-estado data-estado={articulo.estado}>
+          {articulo.estado === 'en_revision' ? 'En revisión' : articulo.estado === 'borrador' ? 'Borrador' : articulo.estado === 'archivado' ? 'Archivado' : 'Publicado'}
+        </span>
+      </div>
+      <h1 class="mt-6 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">{articulo.titulo}</h1>
+      <p class="mt-5 max-w-3xl text-lg leading-relaxed text-zinc-400">{articulo.extracto}</p>
+      <div class="mt-6 flex flex-wrap gap-2">
+        {articulo.etiquetas.map((tag) => (
+          <a href={withBase(`/etiquetas/${tag.slug}/`)} class="chip chip-link">
+            <TechLogo iconKey={tag.iconKey} label={tag.nombre} size={13} decorative />
+            {tag.nombre}
+          </a>
+        ))}
+      </div>
+      <div class="my-8 flex items-center gap-3 border-y border-zinc-800 py-5">
+        <img src={articulo.autor.avatar} alt="" class="size-12 rounded-full object-cover grayscale" />
+        <div>
+          <a href={withBase(`/autores/${articulo.autor.slug}/`)} class="font-semibold text-white hover:text-zinc-300">{articulo.autor.nombre}</a>
+          <p class="mt-1 text-sm text-zinc-500">{articulo.autor.rol} · {articulo.autor.especialidad}</p>
+        </div>
+      </div>
+      <ArticleContent bloques={articulo.contenido} />
+    </article>
+
+    {articulo.serie && <div class="mt-12"><SeriesNavigator serie={articulo.serie} /></div>}
+
+    <section class="mt-10 rounded-xl border border-zinc-800 bg-ink-900 p-5">
+      <div class="flex items-start gap-4">
+        <img src={articulo.autor.avatar} alt="" loading="lazy" class="size-14 rounded-full object-cover grayscale" />
+        <div class="flex-1">
+          <p class="eyebrow">Sobre quien escribe</p>
+          <h2 class="mt-1 text-lg font-semibold text-white">
+            <a href={withBase(`/autores/${articulo.autor.slug}/`)} class="hover:text-zinc-300">{articulo.autor.nombre}</a>
+          </h2>
+          <p class="mt-2 text-sm leading-6 text-zinc-400">{articulo.autor.bio}</p>
+          <a href={withBase(`/autores/${articulo.autor.slug}/`)} class="mt-3 inline-block text-sm text-zinc-200 hover:text-white">Ver perfil y artículos →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="mx-auto mt-14 max-w-4xl">
+    <RelatedArticles articulos={relacionados} />
+  </div>
+</SiteLayout>

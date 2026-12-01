@@ -1,0 +1,46 @@
+---
+import { etiquetaFallback, fallbackPara, resolverIcono } from '../lib/techIcons';
+
+interface Props {
+  iconKey?: string | null;
+  label?: string;
+  size?: number;
+  decorative?: boolean;
+}
+
+const { iconKey, label, size = 20, decorative = false } = Astro.props;
+const icon = resolverIcono(iconKey);
+const fallback = fallbackPara(iconKey);
+const title = label ?? icon?.title ?? etiquetaFallback(iconKey);
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  class="shrink-0"
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : title}
+  aria-hidden={decorative ? 'true' : undefined}
+>
+  {icon ? (
+    <path d={icon.path} />
+  ) : fallback === 'terminal' ? (
+    <>
+      <rect x="2" y="3" width="20" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="m6 9 3 3-3 3m6 0h5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+    </>
+  ) : fallback === 'ventana' ? (
+    <>
+      <rect x="2" y="3" width="20" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M2 8h20M6 5.5h.01M9 5.5h.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" />
+    </>
+  ) : (
+    <>
+      <path d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M12 2.5V12m0 9.5V12m0 0L3 7m9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.5" />
+    </>
+  )}
+</svg>

@@ -1,0 +1,49 @@
+---
+import type { SerieHidratada } from '../types/editorial';
+import TechLogo from './TechLogo.astro';
+import { withBase } from '../utils/url';
+
+interface Props {
+  serie: SerieHidratada;
+}
+
+const { serie } = Astro.props;
+---
+
+<section class="panel p-5 sm:p-6">
+  <div class="flex items-start gap-3">
+    <span class="grid size-10 shrink-0 place-items-center rounded-lg border border-zinc-700 bg-zinc-800 text-zinc-200">
+      <TechLogo iconKey={serie.iconKey} label={serie.titulo} size={23} decorative />
+    </span>
+    <div class="min-w-0">
+      <p class="eyebrow">Ruta de lectura</p>
+      <h2 class="mt-1 text-lg font-semibold text-white">
+        <a class="hover:text-zinc-300" href={withBase(`/series/${serie.slug}/`)}>{serie.titulo}</a>
+      </h2>
+      <p class="mt-2 text-sm leading-6 text-zinc-400">{serie.descripcion}</p>
+    </div>
+  </div>
+  <ol class="mt-5 space-y-2">
+    {serie.capitulos.map((capitulo) => (
+      <li>
+        <a
+          href={withBase(`/articulos/${capitulo.slug}/`)}
+          aria-current={capitulo.actual ? 'step' : undefined}
+          class:list={[
+            'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',
+            capitulo.actual ? 'bg-white/10 text-white' : 'text-zinc-400 hover:bg-white/5 hover:text-white',
+          ]}
+        >
+          <span class="font-mono text-xs">{String(capitulo.orden).padStart(2, '0')}</span>
+          <span class="min-w-0 flex-1 break-words">{capitulo.titulo}</span>
+          {capitulo.actual && <span class="font-mono text-[10px] uppercase">Actual</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+  <div class="mt-5 flex flex-col gap-2 border-t border-zinc-800 pt-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+    {serie.anterior ? <a class="rounded-lg px-3 py-2 text-zinc-400 hover:bg-white/5 hover:text-white" href={withBase(`/articulos/${serie.anterior.slug}/`)}>← Anterior</a> : <span class="hidden sm:block" />}
+    <span class="order-first text-center font-mono text-xs text-zinc-500 sm:order-none">Parte {serie.capitulos.find((capitulo) => capitulo.actual)?.orden} de {serie.capitulos.length}</span>
+    {serie.siguiente ? <a class="rounded-lg px-3 py-2 text-right text-zinc-400 hover:bg-white/5 hover:text-white sm:text-right" href={withBase(`/articulos/${serie.siguiente.slug}/`)}>Siguiente →</a> : <span class="hidden sm:block" />}
+  </div>
+</section>

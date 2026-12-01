@@ -1,0 +1,40 @@
+---
+import ArticleCard from '../../components/ArticleCard.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import TechLogo from '../../components/TechLogo.astro';
+import { getAutorBySlug, getAutores, getArticulosPorAutor, getArticuloHidratado } from '../../services/editorialApi';
+
+export function getStaticPaths() {
+  return getAutores().map((autor) => ({ params: { slug: autor.slug }, props: { slug: autor.slug } }));
+}
+
+const autor = getAutorBySlug(Astro.props.slug);
+if (!autor) throw new Error(`No se encontró el autor "${Astro.props.slug}"`);
+const articulos = getArticulosPorAutor(autor.id)
+  .map((articulo) => getArticuloHidratado(articulo.slug))
+  .filter((articulo) => articulo !== undefined);
+---
+
+<SiteLayout title={autor.nombre} description={autor.bio}>
+  <div class="panel mb-8 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-8">
+    <img src={autor.avatar} alt="" class="size-24 rounded-full object-cover grayscale" />
+    <div>
+      <p class="eyebrow">Perfil de autora / autor</p>
+      <h1 class="mt-2 text-3xl font-semibold text-white">{autor.nombre}</h1>
+      <p class="mt-1 text-zinc-400">{autor.rol}</p>
+      <div class="mt-3 flex items-center gap-2 text-sm text-zinc-300">
+        <TechLogo iconKey={autor.iconKey} label={autor.especialidad} size={18} decorative />{autor.especialidad}
+      </div>
+      <p class="mt-4 max-w-3xl leading-7 text-zinc-400">{autor.bio}</p>
+    </div>
+  </div>
+  <section>
+    <div class="mb-5 flex items-end justify-between">
+      <div><p class="eyebrow">Archivo de autor</p><h2 class="mt-2 text-2xl font-semibold text-white">Artículos</h2></div>
+      <span class="font-mono text-xs text-zinc-500">{articulos.length} publicados o en catálogo</span>
+    </div>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {articulos.map((articulo) => articulo && <ArticleCard articulo={articulo} showStatus />)}
+    </div>
+  </section>
+</SiteLayout>

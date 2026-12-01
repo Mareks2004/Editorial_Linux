@@ -1,0 +1,69 @@
+---
+import type { ArticuloHidratado } from '../types/editorial';
+import TechLogo from './TechLogo.astro';
+import StatusBadge from './StatusBadge.astro';
+import { paletaCategoria } from '../lib/colors';
+import { formatearFecha, minutosLectura } from '../lib/format';
+import { withBase } from '../utils/url';
+
+interface Props {
+  articulo: ArticuloHidratado;
+  showStatus?: boolean;
+  initiallyHidden?: boolean;
+}
+
+const { articulo, showStatus = false, initiallyHidden = false } = Astro.props;
+const palette = paletaCategoria(articulo.categoria.slug);
+const searchText = [
+  articulo.titulo,
+  articulo.extracto,
+  articulo.autor.nombre,
+  ...articulo.etiquetas.map((tag) => tag.nombre),
+].join(' ').toLowerCase();
+---
+
+<article
+  data-articulo-card
+  data-search={searchText}
+  data-categoria={articulo.categoria.slug}
+  data-autor={articulo.autor.slug}
+  data-etiquetas={articulo.etiquetas.map((tag) => tag.slug).join(' ')}
+  data-serie={articulo.serie?.slug ?? ''}
+  data-estado={articulo.estado}
+  data-fecha={articulo.fechaPublicacion}
+  data-tiempo={articulo.tiempoLectura}
+  data-titulo={articulo.titulo.toLocaleLowerCase('es')}
+  hidden={initiallyHidden}
+  class="panel panel-hover flex h-full flex-col p-5"
+>
+  <div class="mb-5 flex min-h-7 items-start justify-between gap-3">
+    <a href={withBase(`/categorias/${articulo.categoria.slug}/`)} class={`inline-flex min-w-0 items-center gap-2 break-words text-xs font-medium ${palette.text}`}>
+      <TechLogo iconKey={articulo.categoria.iconKey} label={articulo.categoria.nombre} size={17} decorative />
+      {articulo.categoria.nombre}
+    </a>
+    {showStatus && <StatusBadge estado={articulo.estado} />}
+    {!showStatus && articulo.destacado && <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-300">Destacado</span>}
+  </div>
+  <h3 class="line-clamp-2 min-h-[3.5rem] text-lg font-semibold leading-snug text-white">
+    <a class="transition-colors hover:text-zinc-300" href={withBase(`/articulos/${articulo.slug}/`)}>{articulo.titulo}</a>
+  </h3>
+  <p class="mt-3 line-clamp-3 min-h-[4.5rem] text-sm leading-relaxed text-zinc-400">{articulo.extracto}</p>
+  <div class="mt-auto pt-5">
+    <div class="flex h-7 flex-nowrap gap-2 overflow-hidden">
+      {articulo.etiquetas.slice(0, 2).map((tag) => (
+        <span class="chip shrink-0 whitespace-nowrap">
+          <TechLogo iconKey={tag.iconKey} label={tag.nombre} size={12} decorative />
+          {tag.nombre}
+        </span>
+      ))}
+    </div>
+    <div class="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-zinc-500">
+      <a href={withBase(`/autores/${articulo.autor.slug}/`)} class="flex min-w-0 items-center gap-2 transition-colors hover:text-white">
+        <img src={articulo.autor.avatar} alt="" loading="lazy" class="size-6 rounded-full object-cover grayscale" />
+        <span class="truncate">{articulo.autor.nombre}</span>
+      </a>
+      <span class="shrink-0">{formatearFecha(articulo.fechaPublicacion)}</span>
+    </div>
+    <div class="mt-2 font-mono text-[10px] text-zinc-500">{minutosLectura(articulo.tiempoLectura)}</div>
+  </div>
+</article>

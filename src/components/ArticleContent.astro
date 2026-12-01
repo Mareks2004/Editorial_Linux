@@ -1,0 +1,37 @@
+---
+import type { BloqueContenido } from '../types/editorial';
+
+interface Props {
+  bloques: BloqueContenido[];
+}
+
+const { bloques } = Astro.props;
+---
+
+<div class="article-prose">
+  {bloques.map((bloque) => {
+    if (bloque.tipo === 'parrafo') return <p>{bloque.texto}</p>;
+    if (bloque.tipo === 'titulo') {
+      return bloque.nivel === 2
+        ? <h2>{bloque.texto}</h2>
+        : <h3>{bloque.texto}</h3>;
+    }
+    if (bloque.tipo === 'terminal') {
+      return (
+        <figure class="my-7 overflow-hidden rounded-xl border border-zinc-800 bg-[#09090b]">
+          <figcaption class="flex items-center gap-2 border-b border-zinc-800 px-4 py-3 font-mono text-xs text-zinc-500">
+            <span class="size-2 rounded-full bg-zinc-600"></span>
+            <span class="size-2 rounded-full bg-zinc-400"></span>
+            <span class="size-2 rounded-full bg-zinc-200"></span>
+            <span class="ml-2">{bloque.titulo ?? 'Terminal'}</span>
+          </figcaption>
+          <pre class="overflow-x-auto p-4 text-sm leading-7 text-zinc-200"><code>{bloque.comandos.join('\n')}</code></pre>
+        </figure>
+      );
+    }
+    if (bloque.tipo === 'lista') {
+      return <ul>{bloque.items.map((item) => <li>{item}</li>)}</ul>;
+    }
+    return <aside class="my-6 rounded-r-lg border-l-2 border-zinc-400 bg-white/5 px-4 py-3 text-sm text-zinc-300">{bloque.texto}</aside>;
+  })}
+</div>

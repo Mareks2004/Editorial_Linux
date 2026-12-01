@@ -1,0 +1,12 @@
+---
+import type { EstadoPublicacion } from '../types/editorial';
+import { ETIQUETA_ESTADO } from '../lib/constants';
+
+interface Props {
+  estado: EstadoPublicacion;
+}
+
+const { estado } = Astro.props;
+---
+
+<span data-badge-estado data-estado={estado}>{ETIQUETA_ESTADO[estado]}</span>

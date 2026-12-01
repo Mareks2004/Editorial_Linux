@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import { SITIO } from '../lib/constants';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITIO.nombre, description = SITIO.descripcion } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" type="image/x-icon" href={withBase('/favicon.ico')} />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0d0f12" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet" />
+    <title>{title} · KernelPress</title>
+  </head>
+  <body class="min-h-screen overflow-x-clip">
+    <SiteHeader />
+    <main class="mx-auto w-full min-w-0 max-w-7xl overflow-x-clip px-4 pb-20 pt-8 sm:px-6 lg:px-8">
+      <slot />
+    </main>
+    <footer class="border-t border-zinc-800 px-4 py-8 text-center font-mono text-xs text-zinc-500">
+      KernelPress <span class="text-zinc-400">/</span> Lecturas para entender Linux
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,182 @@
+---
+import ArticleCard from '../components/ArticleCard.astro';
+import TechLogo from '../components/TechLogo.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getArticulosHidratados, getEstadisticas, getOpcionesFiltros } from '../services/editorialApi';
+import { withBase } from '../utils/url';
+
+const articulos = getArticulosHidratados();
+const metricas = getEstadisticas();
+const opciones = getOpcionesFiltros();
+const destacados = articulos.filter((articulo) => articulo.destacado).slice(0, 3);
+---
+
+<SiteLayout title="Explorar" description="Explora artículos, distribuciones, escritorios y herramientas Linux en KernelPress.">
+  <section class="relative overflow-hidden rounded-2xl border border-white/5 bg-ink-900 px-4 py-8 sm:px-10 sm:py-14">
+    <div class="pointer-events-none absolute -right-8 -top-20 hidden opacity-[0.07] sm:block">
+      <TechLogo iconKey="linux" label="Linux" size={300} decorative />
+    </div>
+    <div class="relative min-w-0 max-w-3xl">
+      <p class="eyebrow">Revista técnica independiente</p>
+      <h1 class="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">Entiende tu Linux.</h1>
+      <p class="mt-5 max-w-2xl text-base leading-7 text-zinc-400 sm:text-lg">
+        Guías útiles sobre distribuciones, escritorios, shells y herramientas de terminal. Con contexto, comandos y rutas para seguir aprendiendo.
+      </p>
+      <a href={withBase('/#catalogo')} class="mt-7 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-zinc-200">
+        Explorar el catálogo <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-label="Métricas del catálogo" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    {[
+      { label: 'Artículos', value: metricas.total, color: 'text-white' },
+      { label: 'Publicados', value: metricas.publicados, color: 'text-zinc-200' },
+      { label: 'En revisión', value: metricas.enRevision, color: 'text-zinc-300' },
+      { label: 'Borradores', value: metricas.borradores, color: 'text-zinc-400' },
+      { label: 'Series activas', value: metricas.seriesActivas, color: 'text-zinc-200' },
+    ].map((metrica) => (
+      <div class="panel px-4 py-4">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">{metrica.label}</p>
+        <p class={`mt-2 text-2xl font-semibold ${metrica.color}`}>{metrica.value}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="mt-12" aria-labelledby="destacados-titulo">
+    <div class="mb-5 flex items-end justify-between gap-4">
+      <div><p class="eyebrow">Selección editorial</p><h2 id="destacados-titulo" class="mt-2 text-2xl font-semibold text-white">Lecturas destacadas</h2></div>
+      <a href={withBase('/#catalogo')} class="text-sm text-zinc-400 hover:text-white">Ver catálogo ↓</a>
+    </div>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {destacados.map((articulo) => <ArticleCard articulo={articulo} />)}
+    </div>
+  </section>
+
+  <section id="catalogo" class="mt-14 scroll-mt-24" aria-labelledby="catalogo-titulo">
+    <div class="mb-5">
+      <p class="eyebrow">Consulta relacional</p>
+      <h2 id="catalogo-titulo" class="mt-2 text-2xl font-semibold text-white">Explorar artículos</h2>
+      <p class="mt-2 text-sm text-zinc-400">Combina una búsqueda con cualquier filtro para encontrar una ruta de lectura.</p>
+    </div>
+    <div class="panel mb-5 grid min-w-0 grid-cols-1 gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3">
+      <label class="min-w-0 sm:col-span-2">
+        <span class="label-field">Buscar por título, extracto, autor o etiqueta</span>
+        <input class="field" type="search" placeholder="Ej. Wayland, Arch, terminal…" data-search-input />
+      </label>
+      <label class="min-w-0">
+        <span class="label-field">Categoría</span>
+        <select class="field" data-filter="categoria"><option value="">Todas</option>{opciones.categorias.map((x) => <option value={x.slug}>{x.nombre}</option>)}</select>
+      </label>
+      <label class="min-w-0">
+        <span class="label-field">Autor</span>
+        <select class="field" data-filter="autor"><option value="">Todos</option>{opciones.autores.map((x) => <option value={x.slug}>{x.nombre}</option>)}</select>
+      </label>
+      <label class="min-w-0">
+        <span class="label-field">Etiqueta</span>
+        <select class="field" data-filter="etiqueta"><option value="">Todas</option>{opciones.etiquetas.map((x) => <option value={x.slug}>{x.nombre}</option>)}</select>
+      </label>
+      <label class="min-w-0">
+        <span class="label-field">Serie</span>
+        <select class="field" data-filter="serie"><option value="">Todas</option>{opciones.series.map((x) => <option value={x.slug}>{x.titulo}</option>)}</select>
+      </label>
+      <label class="min-w-0">
+        <span class="label-field">Estado</span>
+        <select class="field" data-filter="estado">
+          <option value="">Todos</option><option value="publicado">Publicado</option><option value="en_revision">En revisión</option><option value="borrador">Borrador</option><option value="archivado">Archivado</option>
+        </select>
+      </label>
+      <label class="min-w-0">
+        <span class="label-field">Ordenar</span>
+        <select class="field" data-sort>
+          <option value="recientes">Más recientes</option><option value="lectura">Tiempo de lectura</option><option value="az">Título A-Z</option>
+        </select>
+      </label>
+      <div class="flex items-end sm:col-span-2 lg:col-span-1">
+        <button type="button" class="w-full rounded-lg border border-zinc-800 px-3 py-2 text-sm text-zinc-300 transition-colors hover:border-zinc-500 hover:text-white" data-clear-filters>
+          Limpiar filtros
+        </button>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" data-article-grid>
+      {articulos.map((articulo, index) => <ArticleCard articulo={articulo} showStatus initiallyHidden={index >= 15} />)}
+    </div>
+    <div class="mt-6 flex flex-col items-center gap-3">
+      <p class="font-mono text-xs text-zinc-500" aria-live="polite" data-result-count>Mostrando {Math.min(15, articulos.length)} de {articulos.length} artículos</p>
+      <button
+        type="button"
+        class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200"
+        data-load-more
+        hidden={articulos.length <= 15}
+      >
+        Cargar más artículos
+      </button>
+    </div>
+    <p class="hidden rounded-xl border border-dashed border-zinc-800 p-10 text-center text-sm text-zinc-500" data-empty-results>
+      No hay artículos que coincidan. Prueba otra búsqueda o limpia los filtros.
+    </p>
+  </section>
+
+  <script>
+    import { normalizar } from '../lib/format';
+
+    const grid = document.querySelector<HTMLElement>('[data-article-grid]');
+    const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>('[data-articulo-card]')) : [];
+    const search = document.querySelector<HTMLInputElement>('[data-search-input]');
+    const filters = Array.from(document.querySelectorAll<HTMLSelectElement>('[data-filter]'));
+    const sort = document.querySelector<HTMLSelectElement>('[data-sort]');
+    const count = document.querySelector<HTMLElement>('[data-result-count]');
+    const empty = document.querySelector<HTMLElement>('[data-empty-results]');
+    const clear = document.querySelector<HTMLButtonElement>('[data-clear-filters]');
+    const loadMore = document.querySelector<HTMLButtonElement>('[data-load-more]');
+    const pageSize = 15;
+    let visibleLimit = pageSize;
+
+    function updateCatalog(resetLimit = true) {
+      if (!grid || !search || !sort || !count || !empty) return;
+      if (resetLimit) visibleLimit = pageSize;
+      const query = normalizar(search.value);
+      const selected = Object.fromEntries(filters.map((filter) => [filter.dataset.filter, filter.value]));
+      const visible = cards.filter((card) => {
+        const tokens = (card.dataset.search ?? '').split(/\s+/).filter(Boolean);
+        const matchesSearch = !query || query.split(' ').every((part) => tokens.some((token) => normalizar(token).includes(part)));
+        const matchesTag = !selected.etiqueta || (card.dataset.etiquetas ?? '').split(' ').includes(selected.etiqueta);
+        return matchesSearch
+          && matchesTag
+          && (!selected.categoria || card.dataset.categoria === selected.categoria)
+          && (!selected.autor || card.dataset.autor === selected.autor)
+          && (!selected.serie || card.dataset.serie === selected.serie)
+          && (!selected.estado || card.dataset.estado === selected.estado);
+      });
+
+      const compare = sort.value === 'lectura'
+        ? (a: HTMLElement, b: HTMLElement) => Number(a.dataset.tiempo) - Number(b.dataset.tiempo)
+        : sort.value === 'az'
+          ? (a: HTMLElement, b: HTMLElement) => (a.dataset.titulo ?? '').localeCompare(b.dataset.titulo ?? '', 'es')
+          : (a: HTMLElement, b: HTMLElement) => (b.dataset.fecha ?? '').localeCompare(a.dataset.fecha ?? '');
+      visible.sort(compare);
+      const currentPage = visible.slice(0, visibleLimit);
+      const currentPageSet = new Set(currentPage);
+      currentPage.forEach((card) => grid.append(card));
+      cards.forEach((card) => { card.hidden = !currentPageSet.has(card); });
+      count.textContent = `Mostrando ${currentPage.length} de ${visible.length} artículos`;
+      if (loadMore) loadMore.hidden = currentPage.length >= visible.length;
+      empty.classList.toggle('hidden', visible.length > 0);
+    }
+
+    search?.addEventListener('input', () => updateCatalog());
+    filters.forEach((filter) => filter.addEventListener('change', () => updateCatalog()));
+    sort?.addEventListener('change', () => updateCatalog());
+    loadMore?.addEventListener('click', () => {
+      visibleLimit += pageSize;
+      updateCatalog(false);
+    });
+    clear?.addEventListener('click', () => {
+      if (search) search.value = '';
+      filters.forEach((filter) => { filter.value = ''; });
+      if (sort) sort.value = 'recientes';
+      updateCatalog();
+    });
+    updateCatalog();
+  </script>
+</SiteLayout>

@@ -1,0 +1,16 @@
+---
+import TechLogo from './TechLogo.astro';
+import type { Tag } from '../types/editorial';
+import { withBase } from '../utils/url';
+
+interface Props {
+  tag: Pick<Tag, 'slug' | 'nombre' | 'iconKey'>;
+}
+
+const { tag } = Astro.props;
+---
+
+<a href={withBase(`/etiquetas/${tag.slug}/`)} class="chip chip-link">
+  <TechLogo iconKey={tag.iconKey} label={tag.nombre} size={13} decorative />
+  {tag.nombre}
+</a>

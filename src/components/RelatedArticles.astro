@@ -1,0 +1,31 @@
+---
+import type { ArticuloResumen } from '../types/editorial';
+import { withBase } from '../utils/url';
+
+interface Props {
+  articulos: ArticuloResumen[];
+}
+
+const { articulos } = Astro.props;
+---
+
+{articulos.length > 0 && (
+  <section>
+    <div class="mb-5">
+      <p class="eyebrow">Seguir explorando</p>
+      <h2 class="mt-2 text-2xl font-semibold text-white">Artículos relacionados</h2>
+    </div>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {articulos.map((articulo) => (
+        <article class="panel panel-hover p-5">
+          <a href={withBase(`/articulos/${articulo.slug}/`)} class="break-words text-lg font-semibold text-white hover:text-zinc-300">{articulo.titulo}</a>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">{articulo.extracto}</p>
+          {articulo.motivoRelacion && <p class="mt-4 font-mono text-xs text-zinc-300">{articulo.motivoRelacion}</p>}
+          <div class="mt-4 flex flex-wrap gap-2">
+            {articulo.etiquetas.slice(0, 2).map((tag) => <a class="chip chip-link" href={withBase(`/etiquetas/${tag.slug}/`)}>{tag.nombre}</a>)}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* Tokens monocromáticos de KernelPress. */
+@theme {
+  --color-ink-950: #09090b;
+  --color-ink-900: #141417;
+  --color-ink-800: #1c1c21;
+  --color-ink-700: #27272a;
+  --font-sans: "Roboto Mono", monospace;
+  --font-mono: "Roboto Mono", monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  input,
+  select,
+  button,
+  textarea {
+    font-family: "Roboto Mono", monospace;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply break-words;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-zinc-200 antialiased;
+  }
+
+  ::selection {
+    @apply bg-zinc-200 text-black;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-zinc-800 bg-ink-900;
+  }
+
+  .panel-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:border-white/15 hover:bg-ink-800;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors;
+  }
+
+  .chip-link:hover {
+    @apply border-zinc-500 bg-white/10 text-white;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-zinc-800 bg-ink-950/70 px-3 py-2 text-sm text-zinc-200 outline-none transition-colors placeholder:text-zinc-500 focus:border-zinc-500;
+  }
+
+  .label-field {
+    @apply mb-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400;
+  }
+
+  .article-prose {
+    @apply text-[15px] leading-relaxed text-zinc-300 sm:text-base;
+    overflow-wrap: anywhere;
+  }
+
+  .article-prose p {
+    @apply my-5 leading-relaxed;
+  }
+
+  .article-prose h2 {
+    @apply mb-3 mt-10 text-2xl font-semibold leading-tight text-white;
+  }
+
+  .article-prose h3 {
+    @apply mb-3 mt-8 text-xl font-semibold text-white;
+  }
+
+  .article-prose ul {
+    @apply my-5 list-disc space-y-2 pl-6 marker:text-zinc-200;
+  }
+
+  .article-prose :not(pre) > code {
+    @apply rounded bg-white/5 px-1.5 py-0.5 font-mono text-[0.9em] text-zinc-200;
+  }
+}
+
+[data-badge-estado] {
+  @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider;
+}
+[data-badge-estado][data-estado="publicado"] {
+  @apply border-white bg-white text-black;
+}
+[data-badge-estado][data-estado="en_revision"] {
+  @apply border-zinc-400 bg-transparent text-zinc-200;
+}
+[data-badge-estado][data-estado="borrador"] {
+  @apply border-zinc-700 bg-zinc-700 text-white;
+}
+[data-badge-estado][data-estado="archivado"] {
+  @apply border-zinc-800 bg-zinc-900 text-zinc-500;
+}
+
+[data-badge-estado]::before {
+  content: "";
+  @apply size-1.5 rounded-full bg-current;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
